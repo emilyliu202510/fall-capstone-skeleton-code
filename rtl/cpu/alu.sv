@@ -8,6 +8,17 @@ module alu (
     output logic zero // useful for branching -- you can remove this if you are not implementing branching
 );
 
-    // todo: generate a case statement based on op
+    always_comb begin
+        case (op)
+            3'b010:  dst_val = src_1 | src_2;   // or
+            3'b011:  dst_val = src_1 & src_2;   // and
+            3'b100:  dst_val = src_1 ^ src_2;   // xor
+            3'b101:  dst_val = src_1 + src_2;   // add
+            3'b110:  dst_val = src_1 - src_2;   // subtract
+            default: dst_val = src_1;           // load, store, branch
+        endcase
+    end
+
+    assign zero = (dst_val == 8'd0);
 
 endmodule
