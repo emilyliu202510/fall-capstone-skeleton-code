@@ -41,9 +41,9 @@ async def dmem_write_read_all(dut):
         assert dut.ld_data.value == expected,f"Addr {addr}: expected {expected:#x}, got {int(dut.ld_data.value):#x}"
 
 @cocotb.test()
-async def dmem_write_disabled(dut):
+async def test_dmem_write_disabled(dut):
     cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
-    await reset(dut)
+    await reset_dut(dut)
 
     # Store 0xAA at addr 2
     dut.mem_write.value = 1
@@ -51,13 +51,14 @@ async def dmem_write_disabled(dut):
     dut.st_data.value = 0xAA
     await RisingEdge(dut.clk)
 
-    # Attempt write with mem_write = 0
+    # Attempt write with mem_write = 0 (drive ld_addr before the clock edge)
     dut.mem_write.value = 0
     dut.st_address.value = 2
     dut.st_data.value = 0xFF
+    dut.ld_addr.value = 2
     await RisingEdge(dut.clk)
     await ReadOnly()
 
-    dut.ld_addr.value = 2
-    await Timer(1, units="ns")
-    assert dut.ld_data.value == 0xAA, f"Memory overwrote when mem_write=0: got {int(dut.ld_data.value):#x}"
+    assert dut.ld_data.value == 0xAA, (
+        f"Memory overwrote when mem_write=0: got {dut.ld_data.value}"
+    )
