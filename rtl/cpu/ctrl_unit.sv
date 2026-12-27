@@ -9,4 +9,23 @@ module ctrl_unit (
     output logic alu_src            // immediate or second source register as ALU input
 );
 
+    always_comb begin
+        reg_write  = 1'b0;
+        mem_write  = 1'b0;
+        mem_to_reg = 1'b0;
+        branch     = 1'b0;
+        alu_src    = 1'b0;          // no immediates in our ISA
+        alu_op     = insn[7:5];     // ALU op is the opcode
+
+        case (insn[7:5])
+            3'b000: begin           // load
+                reg_write  = 1'b1;
+                mem_to_reg = 1'b1;
+            end
+            3'b001:  mem_write = 1'b1;   // store
+            3'b111:  branch    = 1'b1;   // branch
+            default: reg_write = 1'b1;   // ALU ops
+        endcase
+    end
+
 endmodule
