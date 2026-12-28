@@ -22,7 +22,7 @@ else
 endif
 
 TOPLEVEL = $(TEST)
-MODULE = test_$(TEST)
+COCOTB_TEST_MODULES = test_$(TEST)
 
 # Save waveforms (set WAVES=0 on the command line to skip)
 WAVES ?= 1
