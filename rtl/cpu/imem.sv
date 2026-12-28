@@ -10,10 +10,9 @@ module imem #(
     // 4-deep array of 8-bit instructions
     logic [7:0] imem_reg [0:IMEM_SIZE-1];
 
-    // initialize instruction memory, change to SPI slave later
-    initial begin // executed once at the beginning
-        for (int i = 0; i < IMEM_SIZE; i++) begin
-            imem_reg[i] = '0; // don't use assign which is continuous assignment
+    always_ff @(posedge clk) begin
+        if (write_enable) begin
+            imem_reg[write_addr] <= write_data;
         end
     end
 
