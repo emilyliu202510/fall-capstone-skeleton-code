@@ -7,10 +7,10 @@ module rf #(
     input logic rst_n,
 
     input logic [$clog2(RF_SIZE)-1:0] rs1, // 2-bit address of rs
-    // input logic [$clog2(RF_SIZE)-1:0] rs2, (we read one source register)
+    input logic [$clog2(RF_SIZE)-1:0] rs2, 
 
     output logic [7:0] rs1_val, // rs's 8-bit value
-    // output logic [7:0] rs2_val,
+    output logic [7:0] rs2_val,
 
     input logic [$clog2(RF_SIZE)-1:0] dst_reg, // 2-bit address of rd
     input logic [7:0] wr_data, // 8-bit data to be written to dst_reg
@@ -20,6 +20,7 @@ module rf #(
     logic [7:0] reg_file [0:RF_SIZE-1]; // 4 registers that each store 8 bits
 
     assign rs1_val = reg_file[rs1]; // read is asynchronous (combinational)
+    assign rs2_val = reg_file[rs2];
 
     always_ff @(posedge clk or negedge rst_n) begin // write is synchronous, new value is stored on the rising clock edge
         if (!rst_n) begin
