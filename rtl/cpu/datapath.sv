@@ -70,6 +70,9 @@ module datapath (
         .ld_data(ld_data) //the output, needs to store it in rs
     );
     imem #(IMEM_SIZE(4)) instrumemory (
+        .write_enable(write_enable) //get it from spi slave
+        .write_addr(write_addr),
+        .write_data(write_data),
         .pc(pc),
         .instruction(instruction)
     );
