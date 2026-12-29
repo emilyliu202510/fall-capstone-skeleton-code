@@ -1,6 +1,6 @@
 // increment pc every clock cycle, changing which instruction is executed; if you support branch, take that pc instead on branch_taken
 module pc #(
-    parameter IMEM_SIZE = 4
+    parameter IMEM_SIZE = 8
 )(
     input logic clk,
     input logic rst_n,
