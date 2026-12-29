@@ -3,6 +3,11 @@
 module imem #(
     parameter IMEM_SIZE = 4
 )(
+    
+    input logic write_enable,
+    input logic [$clog2(IMEM_SIZE)-1:0] write_addr,
+    input logic [7:0] write_data,
+    
     input logic [$clog2(IMEM_SIZE)-1:0] pc, // 2-bit value for PC
     output logic [7:0] instruction // instructions are 8 bits
 );
