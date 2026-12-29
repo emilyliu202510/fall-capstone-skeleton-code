@@ -3,6 +3,7 @@
 module imem #(
     parameter IMEM_SIZE = 8
 )(
+    input logic clk,
     
     input logic write_enable,
     input logic [$clog2(IMEM_SIZE)-1:0] write_addr,
